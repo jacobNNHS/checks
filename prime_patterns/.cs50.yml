@@ -1,0 +1,8 @@
+check50:
+  files: &submit50_files
+    - !exclude "*"
+    - !include "*.c"
+    - !require fivedigit.c
+
+submit50:
+  files: *submit50_files
