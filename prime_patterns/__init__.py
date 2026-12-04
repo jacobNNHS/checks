@@ -12,20 +12,20 @@ ANSWERS = [15015, 51051, 57057, 69069, 85085, 87087, 93093, 95095]
 
 @check50.check()
 def exists():
-    """fivedigit.c exists"""
-    check50.exists("fivedigit.c")
+    """prime_patterns.c exists"""
+    check50.exists("prime_patterns.c")
 
 
 @check50.check(exists)
 def compiles():
-    """fivedigit.c compiles"""
-    check50.c.compile("fivedigit.c", lcs50=True)
+    """prime_patterns.c compiles"""
+    check50.c.compile("prime_patterns.c", lcs50=True)
 
 
 @check50.check(compiles)
 def no_hardcoding():
-    """fivedigit.c computes the answers instead of hard-coding them"""
-    source = open("fivedigit.c").read()
+    """prime_patterns.c computes the answers instead of hard-coding them"""
+    source = open("prime_patterns.c").read()
     if any(str(n) in source for n in ANSWERS):
         raise check50.Failure(
             "your code should find the numbers with loops, not type them in"
@@ -35,7 +35,7 @@ def no_hardcoding():
 @check50.check(compiles)
 def correct_output():
     """prints the correct numbers, one per line, in increasing order"""
-    output = check50.run("./fivedigit").stdout(timeout=10)
+    output = check50.run("./prime_patterns").stdout(timeout=10)
     lines = [line.strip() for line in output.strip().splitlines()]
     if lines != [str(n) for n in ANSWERS]:
         raise check50.Failure(
